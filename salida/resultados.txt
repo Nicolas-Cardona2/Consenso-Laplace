@@ -1,0 +1,81 @@
+
+==================================================================
+1. VALIDACIÓN DE LA TEORÍA (Camino, n = 8)
+==================================================================
+x(0)               = [72.8, 68.3, 30.9, 27.7, 66.6, 90.3, 36.9, 27.6]
+Promedio inicial   = 52.637500
+Polos de X(s)      = 0.0000 -0.1522 -0.5858 -1.2346 -2.0000 -2.7654 -3.4142 -3.8478 
+(a) X(s) en s=1.5: |espectral - (sI+L)^-1 x0|_max = 2.842e-14
+(b) Valor final lim s X(s) = 52.637534 (todos los nodos); error vs promedio = 3.443e-05
+(c) |x(0) - x0|_max = 5.684e-14 ; suma x(5) = 421.100000 ; suma x(0) = 421.100000
+(d) Grafo no conexo: componentes = 2 (polo s=0 con multiplicidad 2)
+    x(inf) = [30.0, 30.0, 30.0, 40.0, 40.0, 40.0]  (promedios esperados: 30 y 40)
+
+==================================================================
+2. TOPOLOGÍAS (n = 20, eps = 0.001)
+==================================================================
+Topología        Aristas   lambda2 lambdaMax  t_conv(L)   ln(1/e)/l2    Rondas   Mensajes
+Camino               19    0.0246    3.9754     206.17       280.54       818      31084
+Anillo               20    0.0979    4.0000      52.41        70.57       208       8320
+Estrella             19    1.0000   20.0000       6.89         6.91       135       5130
+Completo            190   20.0000   20.0000       0.35         0.35         1        380
+Aleatorio            85    2.6487   13.9709       2.04         2.61        26       4420
+Cuadrícula 4x5       31    0.3820    7.0322      15.16        18.08       104       6448
+Euler con h = 1/lambdaMax. Mensajes = rondas * 2 * aristas.
+
+==================================================================
+3. ESCALADO DE lambda_2 CON n (¿se cumple la tabla de la imagen 3?)
+==================================================================
+Topología     n      lambda2      teórico  lambda2 * n^2
+Camino        8     0.152241     0.152241         9.7434
+Camino       16     0.038429     0.038429         9.8379
+Camino       32     0.009631     0.009631         9.8617
+Camino       64     0.002409     0.002409         9.8676
+Anillo        8     0.585786     0.585786        37.4903
+Anillo       16     0.152241     0.152241        38.9737
+Anillo       32     0.038429     0.038429        39.3517
+Anillo       64     0.009631     0.009631        39.4467
+Estrella      8     1.000000     1.000000        64.0000
+Estrella     16     1.000000     1.000000       256.0000
+Estrella     32     1.000000     1.000000      1024.0000
+Estrella     64     1.000000     1.000000      4096.0000
+Completo      8     8.000000     8.000000       512.0000
+Completo     16    16.000000    16.000000      4096.0000
+Completo     32    32.000000    32.000000     32768.0000
+Completo     64    64.000000    64.000000    262144.0000
+Aleatorio     8     3.697224            -       236.6224
+Aleatorio    16     4.146362            -      1061.4687
+Aleatorio    32     4.283950            -      4386.7652
+Aleatorio    64     4.920064            -     20152.5802
+Camino y anillo: lambda2*n^2 tiende a una constante (pi^2 y 4*pi^2), es decir lambda2 ~ 1/n^2.
+
+==================================================================
+4. EULER vs LAPLACE (Camino, n = 10, T = 2)
+==================================================================
+       h    pasos   error máximo      razón
+  0.4000        5   1.056162e+01          -
+  0.2000       10   3.237620e+00       3.26
+  0.1000       20   1.447460e+00       2.24
+  0.0500       40   6.878279e-01       2.10
+  0.0250       80   3.359068e-01       2.05
+  0.0125      160   1.660781e-01       2.02
+Razón ~ 2 al reducir h a la mitad: Euler es de orden 1, O(h).
+
+==================================================================
+5. ESTABILIDAD DE EULER (Camino, n = 10): h < 2/lambdaMax
+==================================================================
+lambdaMax = 3.9021  =>  h_max = 2/lambdaMax = 0.5125
+    factor          h desacuerdo tras 300 pasos      veredicto
+      0.50     0.2563                2.670e-05       converge
+      0.90     0.4613                5.207e-08       converge
+      0.99     0.5074                3.531e-04       converge
+      1.01     0.5177                5.756e+01        DIVERGE
+      1.05     0.5382                3.962e+11        DIVERGE
+      1.20     0.6151                1.043e+43        DIVERGE
+
+==================================================================
+6. TRAYECTORIAS x_i(t) (Camino, n = 10)
+==================================================================
+Generadas: trayectorias_laplace.png y euler_vs_laplace_nodo0.png
+
+Listo. Resultados, CSV y gráficas en la carpeta 'salida/'.
